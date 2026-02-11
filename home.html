@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>My Valentine · Panda Hug Video ❤️</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(145deg, #2b0f2b 0%, #1a001a 100%);
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+      animation: bgGlow 8s infinite alternate;
+    }
+
+    @keyframes bgGlow {
+      0% { box-shadow: inset 0 0 50px #ff1a66; }
+      100% { box-shadow: inset 0 0 120px #99004d; }
+    }
+
+    /* ---------- FLOATING HEARTS (NEXT LEVEL) ---------- */
+    .floating-hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .floating-hearts span {
+      position: absolute;
+      color: #ff99cc;
+      font-size: 1.8rem;
+      opacity: 0.5;
+      animation: floatUp 12s linear infinite;
+      user-select: none;
+      text-shadow: 0 0 15px #ff4d94;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) rotate(0deg) scale(0.6);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-20vh) rotate(360deg) scale(1.3);
+        opacity: 0;
+      }
+    }
+
+    .main-content {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      max-width: 1000px;
+      padding: 20px;
+      backdrop-filter: blur(3px);
+    }
+
+    h1 {
+      margin-top: 20px;
+      font-size: 3.7em;
+      font-weight: 700;
+      font-family: 'Dancing Script', cursive;
+      text-shadow: 0 0 30px #ff4d94, 0 0 60px #ff1a66;
+      animation: heartbeat 1.8s infinite ease-in-out, glitch 3s infinite;
+      letter-spacing: 3px;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); text-shadow: 0 0 20px #ff4d94; }
+      25% { transform: scale(1.05); text-shadow: 0 0 45px #ff80b3; }
+    }
+
+    @keyframes glitch {
+      0%, 100% { transform: skew(0deg, 0deg); }
+      95% { transform: skew(5deg, 2deg); text-shadow: -3px 0 #ff99cc, 3px 0 #cc33ff; }
+      96% { transform: skew(-5deg, -2deg); }
+    }
+
+    /* BUTTON CONTAINER */
+    .button-panel {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      margin: 50px 0 30px;
+      flex-wrap: wrap;
+      min-height: 120px;
+      z-index: 30;
+    }
+
+    .btn {
+      padding: 18px 50px;
+      font-size: 26px;
+      border: none;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      font-weight: 700;
+      letter-spacing: 2px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      border: 2px solid rgba(255,255,255,0.2);
+    }
+
+    .yes {
+      background: linear-gradient(145deg, #ff4d94, #ff1a66);
+      color: white;
+      box-shadow: 0 0 30px #ff1a66, 0 0 60px #ff4d94;
+      animation: pulseGlow 2.2s infinite;
+    }
+
+    .yes:hover {
+      transform: scale(1.15);
+      box-shadow: 0 0 60px #ff80b3, 0 0 100px #ff4d94;
+    }
+
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 20px #ff4d94; }
+      50% { box-shadow: 0 0 60px #ff4d94, 0 0 100px #ff1a66; }
+      100% { box-shadow: 0 0 20px #ff4d94; }
+    }
+
+    .no {
+      position: absolute !important;
+      left: 60%;
+      background: #2c3e50;
+      color: #ffe6f0;
+      box-shadow: 0 0 15px #111;
+      border: 1px solid #ff99cc;
+      transition: all 0.25s ease-out;
+      font-size: 24px;
+      padding: 18px 45px;
+    }
+
+    .no i {
+      font-size: 28px;
+    }
+
+    .no:hover {
+      background: #3a4e62;
+      box-shadow: 0 0 25px #ff4d94;
+      border-color: #ff4d94;
+    }
+
+    /* ROMANTIC REVEAL */
+    .romantic-reveal {
+      display: none;
+      margin-top: 40px;
+      animation: slideInUp 0.9s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+      background: rgba(255, 105, 180, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 70px 20px 70px 20px;
+      padding: 40px 30px;
+      border: 2px solid rgba(255, 192, 203, 0.5);
+      box-shadow: 0 0 80px rgba(255, 77, 148, 0.4);
+    }
+
+    @keyframes slideInUp {
+      0% { opacity: 0; transform: translateY(70px) scale(0.9); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .love-letter {
+      font-size: 2em;
+      font-family: 'Dancing Script', cursive;
+      line-height: 1.5;
+      color: #ffe6f0;
+      text-shadow: 0 0 15px #ff99cc;
+      margin-bottom: 30px;
+    }
+
+    /* PICKUP LINES SECTION */
+    .pickup-section {
+      background: rgba(25, 5, 25, 0.7);
+      border-radius: 60px 10px 60px 10px;
+      padding: 30px;
+      margin-top: 30px;
+      border-left: 8px solid #ff99cc;
+      border-right: 8px solid #ff4d94;
+      box-shadow: 0 0 50px #ff3385;
+    }
+
+    .pickup-title {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+      color: #ffcce6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .pickup-message {
+      font-size: 2.1rem;
+      font-weight: 600;
+      background: white;
+      color: #660033;
+      padding: 20px 30px;
+      border-radius: 50px;
+      display: inline-block;
+      margin: 15px 0;
+      box-shadow: 0 0 30px #ff80b3;
+      font-family: 'Dancing Script', cursive;
+      letter-spacing: 1px;
+      animation: shimmer 2s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { box-shadow: 0 0 20px #ff99cc; }
+      50% { box-shadow: 0 0 50px #ff4d94, 0 0 90px #ff4d94; }
+      100% { box-shadow: 0 0 20px #ff99cc; }
+    }
+
+    .pickup-btn {
+      background: #ff4d94;
+      border: none;
+      color: white;
+      padding: 12px 35px;
+      font-size: 1.5rem;
+      border-radius: 40px;
+      margin: 20px 0;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 5px 0 #b3004b;
+      font-weight: bold;
+    }
+
+    .pickup-btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 0 #b3004b, 0 0 40px #ff99cc;
+    }
+
+    /* ---------- VIDEO STYLES (Panda Hug - easy to modify) ---------- */
+    #video-container {
+      margin-top: 30px;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 0 50px #ff4d94;
+      border: 4px solid white;
+      transform: rotate(1deg);
+      transition: 0.4s;
+      max-width: 550px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    #video-container:hover {
+      transform: rotate(0deg) scale(1.05);
+      box-shadow: 0 0 80px #ff99cc;
+    }
+
+    .valentine-video {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 25px;
+    }
+
+    /* CONFETTI CANVAS */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 650px) {
+      h1 { font-size: 2.5em; }
+      .btn { font-size: 22px; padding: 12px 30px; }
+      .love-letter { font-size: 1.5em; }
+    }
+  </style>
+</head>
+<body>
+  <!-- floating hearts background -->
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <!-- main content -->
+  <div class="main-content">
+
+    <h1>🌸 Will you be my Valentine? 🌸</h1>
+
+    <!-- button container with runaway NO -->
+    <div class="button-panel" id="btnContainer">
+      <button class="btn yes" onclick="sayYes()">
+        <i class="fas fa-heart"></i> Yes 💖
+      </button>
+      <button class="btn no" id="runawayBtn" onmouseover="runAway(this)">
+        <i class="fas fa-ban"></i> No 🙈
+      </button>
+    </div>
+
+    <!-- ROMANTIC REVEAL (hidden until YES) -->
+    <div id="romantic" class="romantic-reveal">
+      <div class="love-letter">
+        💌 "From the moment I met you, my world became brighter...<br>
+        Every heartbeat whispers your name...<br>
+        And today, I just want to say...<br>
+        Will you walk with me forever, my Valentine? ❤️"
+      </div>
+
+      <!-- PICKUP LINES GENERATOR -->
+      <div class="pickup-section">
+        <div class="pickup-title">
+          <i class="fas fa-comment-dots" style="color:#ffb3d9;"></i> Pickup lines only for you 
+          <i class="fas fa-comment-dots" style="color:#ffb3d9;"></i>
+        </div>
+        <div id="pickupDisplay" class="pickup-message">
+          "Are you a magician? Because whenever I look at you, everyone else disappears. ✨"
+        </div>
+        <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+          <button class="pickup-btn" onclick="newPickupLine()">
+            <i class="fas fa-redo-alt"></i> Another sweet line
+          </button>
+        </div>
+      </div>
+
+      <!-- ========= PANDA HUG VIDEO – EASY TO MODIFY ========= -->
+      <!-- 
+        ⭐ EASY MODIFICATION: Just replace the 'src' inside the <source> tag 
+        with the URL or path to your own panda-hug video (MP4, WebM, etc.).
+        The poster attribute shows the cute panda hug GIF while the video loads.
+      -->
+      <div id="video-container">
+        <video class="valentine-video" 
+               poster="https://media.tenor.com/8VuW7Myt7aQAAAAC/panda-hug.gif" 
+               autoplay 
+               loop 
+               muted 
+               playsinline
+               controls>
+          <!-- REPLACE THIS VIDEO SOURCE WITH YOUR PANDA HUG VIDEO -->
+          <source src="/hug.mp4" type="video/mp4">
+          Your browser does not support the video tag. 
+          Here is the adorable panda hug instead: 
+          <img src="/hug.mp4" alt="Panda Hug">
+        </video>
+      </div>
+      <!-- 
+        🐼💖 The sample video above is a romantic couple hugging (free Pexels video). 
+        To show a panda hugging its partner, simply change the 'src' to your own video file.
+        You can use an MP4, WebM, or even an embedded YouTube link (but then use <iframe>).
+        Keep the poster="panda-hug.gif" for that adorable panda first impression.
+      -->
+
+    </div> <!-- end romantic reveal -->
+
+  </div> <!-- end main content -->
+
+  <!-- confetti canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <script>
+    // ---------------------------------------------------------
+    // FLOATING HEARTS
+    // ---------------------------------------------------------
+    function createFloatingHearts() {
+      const heartsContainer = document.getElementById('floatingHearts');
+      for (let i = 0; i < 30; i++) {
+        const heart = document.createElement('span');
+        heart.innerHTML = ['❤️', '🧡', '💖', '💗', '💘', '💝', '💕'][Math.floor(Math.random() * 7)];
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.top = Math.random() * 100 + '%';
+        heart.style.fontSize = (Math.random() * 3 + 1.5) + 'rem';
+        heart.style.animationDelay = (Math.random() * 15) + 's';
+        heart.style.animationDuration = (Math.floor(Math.random() * 12) + 8) + 's';
+        heart.style.opacity = Math.random() * 0.5 + 0.2;
+        heart.style.filter = `drop-shadow(0 0 8px #ff4d94)`;
+        heartsContainer.appendChild(heart);
+      }
+    }
+    createFloatingHearts();
+
+    // ---------------------------------------------------------
+    // PICKUP LINES DATABASE (20 sweet lines)
+    // ---------------------------------------------------------
+    const pickupLines = [
+      "Do you have a name, or can I call you mine? 💘",
+      "Is your name Google? Because you have everything I’ve been searching for. 🔍❤️",
+      "If you were a flower, you’d be a ‘damn-dandelion’—because you’re fine as hell! 🌼🔥",
+      "Are you a time traveler? Because I see you in my future. ⏳✨",
+      "Your smile must be a black hole—nothing can escape its pull. 🌌🖤",
+      "Do you believe in love at first sight, or should I walk by again? 🚶❤️",
+      "If beauty were time, you’d be eternity. ⏱️💎",
+      "You must be made of copper and tellurium, because you're Cu-Te. 🧪💕",
+      "Are you a magician? Because whenever I look at you, everyone else disappears. 🎩✨",
+      "I must be in a museum, because you truly are a work of art. 🖼️🎨",
+      "Your hand looks heavy—can I hold it for you? 🤝💖",
+      "If you were a song, you’d be the number one hit on my playlist. 🎶💿",
+      "Do you have a map? I keep getting lost in your eyes. 🗺️👀",
+      "You’re the reason I believe in magic. 🪄💫",
+      "If kisses were snowflakes, I’d send you a blizzard. ❄️😘",
+      "Are you Netflix? Because I could watch you for hours. 📺🍿",
+      "I didn’t believe in love at first sight, but that was before I met you. 💘👁️",
+      "You must be a high score, because I can’t stop thinking about you. 🎮🏆",
+      "If you were a star, you’d be the brightest in my sky. 🌟🌠",
+      "Every love story is beautiful, but ours is my favorite. 📖💞"
+    ];
+
+    let currentPickupIndex = 0;
+
+    function newPickupLine() {
+      const display = document.getElementById('pickupDisplay');
+      if (!display) return;
+      let randomIndex = Math.floor(Math.random() * pickupLines.length);
+      while (pickupLines.length > 1 && randomIndex === currentPickupIndex) {
+        randomIndex = Math.floor(Math.random() * pickupLines.length);
+      }
+      currentPickupIndex = randomIndex;
+      display.innerHTML = `“${pickupLines[randomIndex]}”`;
+      // refresh shimmer
+      display.style.animation = 'none';
+      display.offsetHeight;
+      display.style.animation = 'shimmer 2s infinite';
+    }
+
+    // ---------------------------------------------------------
+    // YES BUTTON - REVEAL + CONFETTI
+    // ---------------------------------------------------------
+    function sayYes() {
+      const h1 = document.querySelector("h1");
+      h1.innerHTML = '✨ Yay! You said YES! ❤️ 🎆';
+      h1.style.animation = 'heartbeat 1s infinite, glitch 2s infinite';
+
+      const yesBtn = document.querySelector(".yes");
+      const noBtn = document.querySelector(".no");
+      yesBtn.style.transition = 'opacity 0.4s, transform 0.4s';
+      noBtn.style.transition = 'opacity 0.4s, transform 0.4s';
+      yesBtn.style.opacity = '0';
+      noBtn.style.opacity = '0';
+      setTimeout(() => {
+        yesBtn.style.display = 'none';
+        noBtn.style.display = 'none';
+      }, 400);
+
+      const romanticDiv = document.getElementById("romantic");
+      romanticDiv.style.display = 'block';
+      
+      // initial pickup line
+      if (document.getElementById('pickupDisplay')) {
+        let rand = Math.floor(Math.random() * pickupLines.length);
+        document.getElementById('pickupDisplay').innerHTML = `“${pickupLines[rand]}”`;
+        currentPickupIndex = rand;
+      }
+
+      startConfetti();
+
+      // burst of extra hearts
+      for (let i = 0; i < 12; i++) {
+        setTimeout(() => {
+          const heart = document.createElement('span');
+          heart.innerHTML = '💖';
+          heart.style.position = 'fixed';
+          heart.style.left = Math.random() * 100 + '%';
+          heart.style.top = Math.random() * 100 + '%';
+          heart.style.fontSize = (Math.random() * 4 + 2) + 'rem';
+          heart.style.animation = 'floatUp 3s linear';
+          heart.style.zIndex = '99999';
+          document.body.appendChild(heart);
+          setTimeout(() => heart.remove(), 3000);
+        }, i * 80);
+      }
+
+      // Optional: Play video programmatically if needed
+      const video = document.querySelector('.valentine-video');
+      if (video) {
+        video.play().catch(e => console.log('Autoplay prevented, user interaction needed'));
+      }
+    }
+
+    // ---------------------------------------------------------
+    // RUNAWAY NO BUTTON
+    // ---------------------------------------------------------
+    function runAway(btn) {
+      const container = document.getElementById('btnContainer');
+      if (!container) return;
+      
+      const containerRect = container.getBoundingClientRect();
+      const btnRect = btn.getBoundingClientRect();
+      
+      let maxLeft = containerRect.width - btnRect.width - 10;
+      let maxTop = containerRect.height - btnRect.height - 10;
+      
+      let newLeft = Math.random() * maxLeft;
+      let newTop = Math.random() * maxTop;
+      
+      btn.style.left = newLeft + 'px';
+      btn.style.top = newTop + 'px';
+      
+      const texts = ["No 🙈", "Try again 😜", "Click yes ❤️", "You sure? 💘", "Catch me 🏃", "Not today 💕"];
+      btn.innerHTML = `<i class="fas fa-ban"></i> ${texts[Math.floor(Math.random() * texts.length)]}`;
+    }
+
+    // ---------------------------------------------------------
+    // CONFETTI
+    // ---------------------------------------------------------
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let particles = [];
+    let animationId = null;
+
+    function resizeCanvas() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width;
+      canvas.height = height;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    function startConfetti() {
+      for (let i = 0; i < 200; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height - height,
+          size: Math.random() * 10 + 5,
+          speedY: Math.random() * 8 + 4,
+          speedX: Math.random() * 4 - 2,
+          color: `hsl(${Math.random() * 50 + 320}, 100%, 70%)`,
+          rotation: Math.random() * 360,
+        });
+      }
+      if (animationId) cancelAnimationFrame(animationId);
+      drawConfetti();
+    }
+
+    function drawConfetti() {
+      ctx.clearRect(0, 0, width, height);
+      let stillFalling = false;
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = '#ffb3d9';
+        ctx.shadowBlur = 8;
+        ctx.fillRect(0, 0, p.size, p.size * 0.6);
+        ctx.restore();
+
+        p.y += p.speedY * 0.3;
+        p.x += p.speedX * 0.2;
+        p.rotation += 2;
+
+        if (p.y < height + 50) stillFalling = true;
+      }
+
+      if (stillFalling) {
+        animationId = requestAnimationFrame(drawConfetti);
+      } else {
+        particles = [];
+        animationId = null;
+      }
+    }
+
+    // initial placement for runaway no button
+    window.onload = function() {
+      const noBtn = document.getElementById('runawayBtn');
+      if (noBtn) {
+        const container = document.getElementById('btnContainer');
+        const containerRect = container.getBoundingClientRect();
+        noBtn.style.left = (containerRect.width * 0.6) + 'px';
+        noBtn.style.top = '0px';
+      }
+      if (document.getElementById('pickupDisplay')) {
+        document.getElementById('pickupDisplay').innerHTML = `“${pickupLines[0]}”`;
+      }
+    };
+
+    window.newPickupLine = newPickupLine;
+  </script>
+
+  <style>
+    .button-panel {
+      position: relative;
+      height: 130px;
+    }
+    .no {
+      position: absolute;
+    }
+    #romantic {
+      display: none;
+    }
+  </style>
+
+</body>
+</html>
